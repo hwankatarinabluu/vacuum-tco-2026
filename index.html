@@ -6,10 +6,53 @@
   <title>2026 청소기 5년 총유지비 10초 계산기 | 본체+배터리+소모품 비교</title>
   <meta name="description" content="무선청소기·습건식 물걸레·로봇청소기 2종을 본체 가격뿐 아니라 5년간 배터리·필터·먼지봉투·세정액 유지비까지 합산해 10초 만에 비교하는 무료 계산기." />
   <link rel="canonical" href="https://hwankatarinabluu.github.io/vacuum-tco-2026/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="Picknote Lab 무료 계산기" />
   <meta property="og:title" content="2026 청소기 5년 총유지비 10초 계산기" />
   <meta property="og:description" content="본체 가격만 보고 사면 손해? 5년 배터리·필터·소모품 유지비까지 한 번에 비교하세요." />
-  <meta property="og:type" content="website" />
   <meta property="og:url" content="https://hwankatarinabluu.github.io/vacuum-tco-2026/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="2026 청소기 5년 총유지비 10초 계산기" />
+  <meta name="twitter:description" content="샤크·로보락 무선·습건식·로봇청소기 2종의 본체+배터리+소모품 5년 총보유비용을 10초 만에 비교합니다." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "2026 청소기 5년 총유지비(TCO) 10초 계산기",
+        "url": "https://hwankatarinabluu.github.io/vacuum-tco-2026/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ko-KR",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "description": "무선청소기·습건식 물걸레·로봇청소기 2종의 본체 가격, 연간 소모품(필터·먼지봉투·세정액), 배터리 교체비를 합산해 5년 총유지비와 월 체감 비용을 비교합니다."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "청소기 구매 시 본체 가격 외에 5년 유지비가 얼마나 드나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "자동먼지비움 먼지봉투, 헤파필터, 물걸레 롤러·세정액 등 연간 3~7만 원의 소모품과 2~3년차 배터리 교체(8~11만 원)를 합치면 5년간 약 23~48만 원의 추가 유지비가 발생합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "샤크 FIT+와 NEO+, 로보락 F25 비교 프리셋을 바로 불러올 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "상단 프리셋 버튼을 클릭하면 샤크 FIT+ vs NEO+, 로보락 F25 Ace Pro vs Ultra, 로보락 Qrevo vs 플래그십 모델의 참고 수치가 자동 입력되며 직접 수정할 수 있습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -173,19 +216,76 @@
     }
     .kpi-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 12px;
+    }
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr; }
     }
     .kpi {
       background: #fff;
       border: 1px solid #ccfbf1;
       border-radius: 12px;
       padding: 12px;
+      min-width: 0;
     }
     .kpi .k-label { font-size: 12px; color: var(--muted); }
-    .kpi .k-val { font-size: 18px; font-weight: 800; margin-top: 2px; }
+    .kpi .k-val { font-size: 18px; font-weight: 800; margin-top: 2px; overflow-wrap: anywhere; }
     .kpi .k-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .btn-share {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 10px;
+      background: #111827;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-share:hover { background: #1f2937; }
+    .cross-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .cross-grid { grid-template-columns: 1fr; }
+    }
+    .cross-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      background: #fafafa;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .cross-link:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      z-index: 99;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
     .bar-wrap { margin-top: 10px; }
     .bar-row { margin-bottom: 8px; }
     .bar-meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; font-weight: 600; }
@@ -262,9 +362,9 @@
       <h1>청소기 5년 총유지비 10초 계산기</h1>
       <p class="sub">본체 가격만 보고 사면 배터리·필터·먼지봉투 비용에서 역전될 수 있습니다. 두 후보의 총보유비용(TCO)과 월 체감 비용을 바로 비교하세요.</p>
       <div class="presets">
-        <button class="preset-btn active" type="button" onclick="applyPreset('shark')">샤크 FIT+ (49.9만) vs NEO+ (84.9만)</button>
-        <button class="preset-btn" type="button" onclick="applyPreset('roborock')">로보락 F25 Ace Pro (74.9만) vs Ultra (86.9만)</button>
-        <button class="preset-btn" type="button" onclick="applyPreset('robot')">로보락 Qrevo (79.9만) vs 플래그십 (150만)</button>
+        <button class="preset-btn active" type="button" onclick="applyPreset('shark', this)">샤크 FIT+ (49.9만) vs NEO+ (84.9만)</button>
+        <button class="preset-btn" type="button" onclick="applyPreset('roborock', this)">로보락 F25 Ace Pro (74.9만) vs Ultra (86.9만)</button>
+        <button class="preset-btn" type="button" onclick="applyPreset('robot', this)">로보락 Qrevo (79.9만) vs 플래그십 (150만)</button>
       </div>
     </section>
 
@@ -341,10 +441,11 @@
           <div class="bar-track"><div class="bar-fill b" id="barB" style="width:50%"></div></div>
         </div>
       </div>
+      <button type="button" class="btn-share" id="shareBtn">계산 결과 복사해서 공유하기</button>
     </section>
 
-    <section class="links-card">
-      <h3>2026 인기 청소기·생활가전 실측 비교표 바로가기</h3>
+    <section class="links-card" aria-label="실측 비교표 추천 (최신 공식몰 할인)">
+      <h3>실측 비교표 추천 (최신 공식몰 할인)</h3>
       <div class="link-list">
         <a class="link-item" href="https://blog.naver.com/endy619/224509863642" target="_blank" rel="noopener">
           <span>샤크 자동먼지비움 2종 비교: NEO+ (리뷰 1만+) vs FIT+ (49.9만·28%↓)</span>
@@ -366,13 +467,29 @@
           <span>삼성 비스포크 식기세척기: 14인용 빌트인 (137만) vs 6인용 카운터탑 (60.9만)</span>
           <span class="link-tag">주방가전</span>
         </a>
+        <a class="link-item" href="https://blog.naver.com/endy619/224509672144" target="_blank" rel="noopener">
+          <span>LG 오브제컬렉션 스타일러 2종: 5벌 SC5MBR42S vs 3벌 SC3GTE5E (최대 19%↓)</span>
+          <span class="link-tag">의류관리기</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="links-card" aria-label="다른 무료 계산기 4종 바로가기">
+      <h3>다른 무료 계산기 4종 바로가기</h3>
+      <div class="cross-grid">
+        <a class="cross-link" href="https://hwankatarinabluu.github.io/yearend-tax-2026/"><span>2026 연말정산 카드·연금저축 계산기</span><span>→</span></a>
+        <a class="cross-link" href="https://hwankatarinabluu.github.io/winter-heating-2026/"><span>겨울 난방비·전기히터 누진세 계산기</span><span>→</span></a>
+        <a class="cross-link" href="https://hwankatarinabluu.github.io/appliance-energy-2026/"><span>가전 1등급 vs 3등급 10년 전기세 계산기</span><span>→</span></a>
+        <a class="cross-link" href="https://hwankatarinabluu.github.io/bulk-unit-price-2026/"><span>생활용품 묶음 실결제 단가 계산기</span><span>→</span></a>
       </div>
     </section>
 
     <div class="disclosure">
-      ※ 안내: 본 계산기의 기본 예시 금액은 2026년 12월 기준 참고값이며, 실제 판매가·소모품 가격은 판매처에 따라 달라질 수 있습니다. 연결된 블로그 글 내 제휴 링크는 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받을 수 있습니다.
+      ※ 안내: 본 계산기의 기본 예시 금액은 2026년 12월 기준 참고값이며, 실제 판매가·소모품 가격은 판매처에 따라 달라질 수 있습니다. 연결된 블로그 글 내 제휴 링크는 <strong>네이버 쇼핑 커넥트</strong> 활동의 일환으로, 판매 발생 시 수수료를 제공받을 수 있습니다.
     </div>
   </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">복사 완료! 카톡·스레드에 붙여넣기 하세요</div>
 
   <script>
     const PRESETS = {
@@ -390,15 +507,18 @@
       }
     };
 
+    let lastShareText = '';
+
     function fmt(n) {
       return Math.round(n).toLocaleString('ko-KR') + '원';
     }
 
-    function applyPreset(key) {
+    function applyPreset(key, btn) {
       const p = PRESETS[key];
       if (!p) return;
       document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-      if (event && event.target) event.target.classList.add('active');
+      if (btn) btn.classList.add('active');
+      else if (typeof event !== 'undefined' && event && event.target) event.target.classList.add('active');
       document.getElementById('nameA').value = p.nameA;
       document.getElementById('priceA').value = p.priceA;
       document.getElementById('annualA').value = p.annualA;
@@ -461,7 +581,43 @@
       document.getElementById('barNameB').textContent = nameB;
       document.getElementById('barAmtB').textContent = fmt(totalB);
       document.getElementById('barB').style.width = Math.max(6, (totalB / maxT) * 100) + '%';
+
+      lastShareText = [
+        `[청소기 ${years}년 총유지비 계산] ${nameA} ${fmt(totalA)} vs ${nameB} ${fmt(totalB)}`,
+        `${winnerMsg} (월 체감 차이 약 ${fmt(monDiff)}/월)`,
+        `무료 계산기: https://hwankatarinabluu.github.io/vacuum-tco-2026/`
+      ].join('\n');
     }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      if (!lastShareText) calc();
+      try {
+        await navigator.clipboard.writeText(lastShareText);
+        showToast('복사 완료! 카톡·스레드에 붙여넣기 하세요');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = lastShareText;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('복사 완료! 카톡·스레드에 붙여넣기 하세요');
+        } catch {
+          alert(lastShareText);
+        }
+        document.body.removeChild(ta);
+      }
+    });
 
     calc();
   </script>
