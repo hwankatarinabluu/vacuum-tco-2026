@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 청소기 5년 총유지비 10초 계산기 | 본체+배터리+소모품 비교</title>
+  <meta name="description" content="무선청소기·습건식 물걸레·로봇청소기 2종을 본체 가격뿐 아니라 5년간 배터리·필터·먼지봉투·세정액 유지비까지 합산해 10초 만에 비교하는 무료 계산기." />
+  <link rel="canonical" href="https://hwankatarinabluu.github.io/vacuum-tco-2026/" />
+  <meta property="og:title" content="2026 청소기 5년 총유지비 10초 계산기" />
+  <meta property="og:description" content="본체 가격만 보고 사면 손해? 5년 배터리·필터·소모품 유지비까지 한 번에 비교하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hwankatarinabluu.github.io/vacuum-tco-2026/" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #0f766e;
+      --accent-soft: #ecfdf5;
+      --accent-ink: #065f46;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 21px; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .field { margin-bottom: 11px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+    }
+    .field input:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+    .result-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+    }
+    .winner {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--accent-ink);
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .summary-line {
+      font-size: 14px;
+      color: #1f2937;
+      margin: 0 0 14px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .kpi {
+      background: #fff;
+      border: 1px solid #ccfbf1;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi .k-label { font-size: 12px; color: var(--muted); }
+    .kpi .k-val { font-size: 18px; font-weight: 800; margin-top: 2px; }
+    .kpi .k-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .bar-wrap { margin-top: 10px; }
+    .bar-row { margin-bottom: 8px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; font-weight: 600; }
+    .bar-track { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.2s ease; }
+    .bar-fill.b { background: #475569; }
+    .links-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+    .links-card h3 { margin: 0 0 10px; font-size: 15px; }
+    .link-list {
+      display: grid;
+      gap: 8px;
+    }
+    .link-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      background: #fafafa;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .link-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .link-tag {
+      font-size: 11px;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .disclosure {
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12px;
+    }
+    .years-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .years-bar input[type="range"] { flex: 1; accent-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <span>픽노트 무료 가전 계산기 #5</span>
+      <a href="https://hwankatarinabluu.github.io/">← 전체 무료 계산기 허브</a>
+    </div>
+
+    <section class="hero">
+      <span class="badge">입력값 100% 브라우저 계산 · 서버 저장 없음</span>
+      <h1>청소기 5년 총유지비 10초 계산기</h1>
+      <p class="sub">본체 가격만 보고 사면 배터리·필터·먼지봉투 비용에서 역전될 수 있습니다. 두 후보의 총보유비용(TCO)과 월 체감 비용을 바로 비교하세요.</p>
+      <div class="presets">
+        <button class="preset-btn active" type="button" onclick="applyPreset('shark')">샤크 FIT+ (49.9만) vs NEO+ (84.9만)</button>
+        <button class="preset-btn" type="button" onclick="applyPreset('roborock')">로보락 F25 Ace Pro (74.9만) vs Ultra (86.9만)</button>
+        <button class="preset-btn" type="button" onclick="applyPreset('robot')">로보락 Qrevo (79.9만) vs 플래그십 (150만)</button>
+      </div>
+    </section>
+
+    <div class="years-bar">
+      <span>사용 기간</span>
+      <input id="years" type="range" min="2" max="7" value="5" oninput="calc()" />
+      <strong id="yearsLabel">5년</strong>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>후보 A <span class="pill">실속·가성비</span></h2>
+        <div class="field">
+          <label for="nameA">모델명</label>
+          <input id="nameA" type="text" value="샤크 FIT+ 자동먼지비움" oninput="calc()" />
+        </div>
+        <div class="field">
+          <label for="priceA">본체 실구매가 (원)</label>
+          <input id="priceA" type="number" min="0" step="10000" value="499000" oninput="calc()" />
+        </div>
+        <div class="field">
+          <label for="annualA">연간 소모품비 (필터·먼지봉투·세정액, 원/년)</label>
+          <input id="annualA" type="number" min="0" step="5000" value="30000" oninput="calc()" />
+        </div>
+        <div class="field">
+          <label for="batA">기간 내 배터리·부품 교체 예상비 (원)</label>
+          <input id="batA" type="number" min="0" step="10000" value="80000" oninput="calc()" />
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>후보 B <span class="pill">상위·플래그십</span></h2>
+        <div class="field">
+          <label for="nameB">모델명</label>
+          <input id="nameB" type="text" value="샤크 NEO+ 자동먼지비움" oninput="calc()" />
+        </div>
+        <div class="field">
+          <label for="priceB">본체 실구매가 (원)</label>
+          <input id="priceB" type="number" min="0" step="10000" value="849000" oninput="calc()" />
+        </div>
+        <div class="field">
+          <label for="annualB">연간 소모품비 (필터·먼지봉투·세정액, 원/년)</label>
+          <input id="annualB" type="number" min="0" step="5000" value="30000" oninput="calc()" />
+        </div>
+        <div class="field">
+          <label for="batB">기간 내 배터리·부품 교체 예상비 (원)</label>
+          <input id="batB" type="number" min="0" step="10000" value="90000" oninput="calc()" />
+        </div>
+      </section>
+    </div>
+
+    <section class="result-card" aria-live="polite">
+      <p class="winner" id="winnerText">계산 중...</p>
+      <p class="summary-line" id="summaryLine"></p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="k-label" id="kpiLabelA">후보 A 총비용</div>
+          <div class="k-val" id="kpiValA">-</div>
+          <div class="k-sub" id="kpiSubA">-</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label" id="kpiLabelB">후보 B 총비용</div>
+          <div class="k-val" id="kpiValB">-</div>
+          <div class="k-sub" id="kpiSubB">-</div>
+        </div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-row">
+          <div class="bar-meta"><span id="barNameA">A</span><span id="barAmtA">0원</span></div>
+          <div class="bar-track"><div class="bar-fill" id="barA" style="width:50%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span id="barNameB">B</span><span id="barAmtB">0원</span></div>
+          <div class="bar-track"><div class="bar-fill b" id="barB" style="width:50%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="links-card">
+      <h3>2026 인기 청소기·생활가전 실측 비교표 바로가기</h3>
+      <div class="link-list">
+        <a class="link-item" href="https://blog.naver.com/endy619/224509863642" target="_blank" rel="noopener">
+          <span>샤크 자동먼지비움 2종 비교: NEO+ (리뷰 1만+) vs FIT+ (49.9만·28%↓)</span>
+          <span class="link-tag">블로그 비교표</span>
+        </a>
+        <a class="link-item" href="https://blog.naver.com/endy619/224506977623" target="_blank" rel="noopener">
+          <span>샤크 초경량 무선청소기: 부스트+ LC751KRLV vs STD+ 실전 비교</span>
+          <span class="link-tag">인기 비교</span>
+        </a>
+        <a class="link-item" href="https://blog.naver.com/endy619/224509864429" target="_blank" rel="noopener">
+          <span>로보락 F25 습건식 물걸레 2종: Ultra 스팀 (86.9만) vs Ace Pro 거품 (74.9만)</span>
+          <span class="link-tag">습건식 비교</span>
+        </a>
+        <a class="link-item" href="https://blog.naver.com/endy619/224507081153" target="_blank" rel="noopener">
+          <span>로보락 Qrevo 로봇청소기 2종: Curv 2 Flow (79.9만) vs L Pro (65.9만)</span>
+          <span class="link-tag">로봇청소기</span>
+        </a>
+        <a class="link-item" href="https://blog.naver.com/endy619/224509865713" target="_blank" rel="noopener">
+          <span>삼성 비스포크 식기세척기: 14인용 빌트인 (137만) vs 6인용 카운터탑 (60.9만)</span>
+          <span class="link-tag">주방가전</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="disclosure">
+      ※ 안내: 본 계산기의 기본 예시 금액은 2026년 12월 기준 참고값이며, 실제 판매가·소모품 가격은 판매처에 따라 달라질 수 있습니다. 연결된 블로그 글 내 제휴 링크는 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받을 수 있습니다.
+    </div>
+  </div>
+
+  <script>
+    const PRESETS = {
+      shark: {
+        nameA: '샤크 FIT+ LC152KRIV (28%↓)', priceA: 499000, annualA: 30000, batA: 80000,
+        nameB: '샤크 NEO+ LC351KRWH (리뷰 1만+)', priceB: 849000, annualB: 30000, batB: 90000
+      },
+      roborock: {
+        nameA: '로보락 F25 Ace Pro 거품 (31%↓)', priceA: 749000, annualA: 45000, batA: 90000,
+        nameB: '로보락 F25 Ultra 스팀 (26%↓)', priceB: 869000, annualB: 45000, batB: 90000
+      },
+      robot: {
+        nameA: '로보락 Qrevo Curv 2 Flow (46%↓)', priceA: 799000, annualA: 55000, batA: 80000,
+        nameB: '프리미엄 플래그십 로봇청소기', priceB: 1500000, annualB: 75000, batB: 110000
+      }
+    };
+
+    function fmt(n) {
+      return Math.round(n).toLocaleString('ko-KR') + '원';
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (event && event.target) event.target.classList.add('active');
+      document.getElementById('nameA').value = p.nameA;
+      document.getElementById('priceA').value = p.priceA;
+      document.getElementById('annualA').value = p.annualA;
+      document.getElementById('batA').value = p.batA;
+      document.getElementById('nameB').value = p.nameB;
+      document.getElementById('priceB').value = p.priceB;
+      document.getElementById('annualB').value = p.annualB;
+      document.getElementById('batB').value = p.batB;
+      calc();
+    }
+
+    function num(id) {
+      const v = Number(document.getElementById(id).value);
+      return Number.isFinite(v) && v >= 0 ? v : 0;
+    }
+
+    function calc() {
+      const years = Math.max(1, num('years'));
+      document.getElementById('yearsLabel').textContent = years + '년';
+
+      const nameA = document.getElementById('nameA').value.trim() || '후보 A';
+      const nameB = document.getElementById('nameB').value.trim() || '후보 B';
+
+      const totalA = num('priceA') + num('annualA') * years + num('batA');
+      const totalB = num('priceB') + num('annualB') * years + num('batB');
+      const months = years * 12;
+      const monA = totalA / months;
+      const monB = totalB / months;
+      const diff = Math.abs(totalA - totalB);
+      const monDiff = diff / months;
+
+      let winnerMsg = '';
+      if (totalA < totalB) {
+        winnerMsg = `${nameA} 쪽이 ${years}년 기준 ${fmt(diff)} 더 저렴합니다.`;
+      } else if (totalB < totalA) {
+        winnerMsg = `${nameB} 쪽이 ${years}년 기준 ${fmt(diff)} 더 저렴합니다.`;
+      } else {
+        winnerMsg = `두 모델의 ${years}년 총보유비용이 동일합니다.`;
+      }
+
+      document.getElementById('winnerText').textContent = winnerMsg;
+      document.getElementById('summaryLine').textContent =
+        diff > 0
+          ? `월 체감 비용 차이는 약 ${fmt(monDiff)}/월입니다. 성능·편의 기능 차이가 월 ${fmt(monDiff)} 이상의 가치인지로 결정하세요.`
+          : '총비용이 같으므로 AS·무게·세정 방식 기준으로 선택하세요.';
+
+      document.getElementById('kpiLabelA').textContent = `${nameA} (${years}년 총비용)`;
+      document.getElementById('kpiValA').textContent = fmt(totalA);
+      document.getElementById('kpiSubA').textContent = `월 약 ${fmt(monA)} · 소모품/부품 ${fmt(totalA - num('priceA'))}`;
+
+      document.getElementById('kpiLabelB').textContent = `${nameB} (${years}년 총비용)`;
+      document.getElementById('kpiValB').textContent = fmt(totalB);
+      document.getElementById('kpiSubB').textContent = `월 약 ${fmt(monB)} · 소모품/부품 ${fmt(totalB - num('priceB'))}`;
+
+      const maxT = Math.max(totalA, totalB, 1);
+      document.getElementById('barNameA').textContent = nameA;
+      document.getElementById('barAmtA').textContent = fmt(totalA);
+      document.getElementById('barA').style.width = Math.max(6, (totalA / maxT) * 100) + '%';
+
+      document.getElementById('barNameB').textContent = nameB;
+      document.getElementById('barAmtB').textContent = fmt(totalB);
+      document.getElementById('barB').style.width = Math.max(6, (totalB / maxT) * 100) + '%';
+    }
+
+    calc();
+  </script>
+</body>
+</html>
