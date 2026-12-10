@@ -348,6 +348,12 @@
       font-weight: 600;
     }
     .years-bar input[type="range"] { flex: 1; accent-color: var(--accent); }
+    .result-choice { margin-top: 14px; }
+    .result-choice .link-item { min-height: 44px; }
+    .result-choice .sub { margin-top: 8px; font-size: 12px; }
+    @media (prefers-reduced-motion: reduce) {
+      .bar-fill { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -362,10 +368,11 @@
       <h1>청소기 5년 총유지비 10초 계산기</h1>
       <p class="sub">본체 가격만 보고 사면 배터리·필터·먼지봉투 비용에서 역전될 수 있습니다. 두 후보의 총보유비용(TCO)과 월 체감 비용을 바로 비교하세요.</p>
       <div class="presets">
-        <button class="preset-btn active" type="button" onclick="applyPreset('shark', this)">샤크 FIT+ (49.9만) vs NEO+ (84.9만)</button>
+        <button class="preset-btn active" type="button" onclick="applyPreset('shark', this)">샤크 FIT+ (49.9만) vs NEO+ (73.6만)</button>
         <button class="preset-btn" type="button" onclick="applyPreset('roborock', this)">로보락 F25 Ace Pro (74.9만) vs Ultra (86.9만)</button>
         <button class="preset-btn" type="button" onclick="applyPreset('robot', this)">로보락 Qrevo (79.9만) vs 플래그십 (150만)</button>
       </div>
+      <p class="sub" style="margin-top:10px;">샤크 본체 가격: 2026.12.10 표시가 · 소모품·배터리 비용: 계산용 예상값</p>
     </section>
 
     <div class="years-bar">
@@ -379,7 +386,7 @@
         <h2>후보 A <span class="pill">실속·가성비</span></h2>
         <div class="field">
           <label for="nameA">모델명</label>
-          <input id="nameA" type="text" value="샤크 FIT+ 자동먼지비움" oninput="calc()" />
+          <input id="nameA" type="text" value="샤크 FIT+ LC152KRIV" oninput="calc()" />
         </div>
         <div class="field">
           <label for="priceA">본체 실구매가 (원)</label>
@@ -399,11 +406,11 @@
         <h2>후보 B <span class="pill">상위·플래그십</span></h2>
         <div class="field">
           <label for="nameB">모델명</label>
-          <input id="nameB" type="text" value="샤크 NEO+ 자동먼지비움" oninput="calc()" />
+          <input id="nameB" type="text" value="샤크 NEO+ LC351KRWH" oninput="calc()" />
         </div>
         <div class="field">
           <label for="priceB">본체 실구매가 (원)</label>
-          <input id="priceB" type="number" min="0" step="10000" value="849000" oninput="calc()" />
+          <input id="priceB" type="number" min="0" step="10000" value="736000" oninput="calc()" />
         </div>
         <div class="field">
           <label for="annualB">연간 소모품비 (필터·먼지봉투·세정액, 원/년)</label>
@@ -441,18 +448,25 @@
           <div class="bar-track"><div class="bar-fill b" id="barB" style="width:50%"></div></div>
         </div>
       </div>
+      <div class="result-choice" id="sharkChoice" hidden>
+        <a class="link-item" href="https://blog.naver.com/endy619/224509863642" target="_blank" rel="noopener noreferrer">
+          <span id="productChoiceLabel"></span>
+          <span class="link-tag">비교 글 →</span>
+        </a>
+        <p class="sub">입력한 비용 기준의 결과입니다. 구매 전 모델 번호·구성·최종 가격을 비교 글과 판매 페이지에서 확인하세요.</p>
+      </div>
       <button type="button" class="btn-share" id="shareBtn">계산 결과 복사해서 공유하기</button>
     </section>
 
-    <section class="links-card" aria-label="실측 비교표 추천 (최신 공식몰 할인)">
-      <h3>실측 비교표 추천 (최신 공식몰 할인)</h3>
+    <section class="links-card" aria-label="모델별 비교 글">
+      <h3>모델별 비교 글</h3>
       <div class="link-list">
         <a class="link-item" href="https://blog.naver.com/endy619/224509863642" target="_blank" rel="noopener">
-          <span>샤크 자동먼지비움 2종 비교: NEO+ (리뷰 1만+) vs FIT+ (49.9만·28%↓)</span>
+          <span>샤크 NEO+ LC351KRWH (73.6만) vs FIT+ LC152KRIV (49.9만) · 2026.12.10 표시가</span>
           <span class="link-tag">블로그 비교표</span>
         </a>
         <a class="link-item" href="https://blog.naver.com/endy619/224506977623" target="_blank" rel="noopener">
-          <span>샤크 초경량 무선청소기: 부스트+ LC751KRLV vs STD+ 실전 비교</span>
+          <span>샤크 부스트+ LC751KRLV (72.9만) vs STD+ CS151KR (59.9만) · 2026.12.10 표시가</span>
           <span class="link-tag">인기 비교</span>
         </a>
         <a class="link-item" href="https://blog.naver.com/endy619/224509864429" target="_blank" rel="noopener">
@@ -485,7 +499,7 @@
     </section>
 
     <div class="disclosure">
-      ※ 안내: 본 계산기의 기본 예시 금액은 2026년 12월 기준 참고값이며, 실제 판매가·소모품 가격은 판매처에 따라 달라질 수 있습니다. 연결된 블로그 글 내 제휴 링크는 <strong>네이버 쇼핑 커넥트</strong> 활동의 일환으로, 판매 발생 시 수수료를 제공받을 수 있습니다.
+      ※ 안내: 샤크 FIT+ LC152KRIV 499,000원과 NEO+ LC351KRWH 736,000원은 2026.12.10 네이버 브랜드커넥트 표시가입니다. 소모품·배터리 비용은 계산용 예상값입니다. 다른 프리셋 금액은 2026년 12월 기준 참고값입니다. 실제 가격·구성과 최종 결제 금액은 판매처에서 확인하세요. 연결된 블로그 글 내 제휴 링크는 <strong>네이버 쇼핑 커넥트</strong> 활동의 일환으로, 판매 발생 시 수수료를 제공받을 수 있습니다.
     </div>
   </div>
 
@@ -494,8 +508,8 @@
   <script>
     const PRESETS = {
       shark: {
-        nameA: '샤크 FIT+ LC152KRIV (28%↓)', priceA: 499000, annualA: 30000, batA: 80000,
-        nameB: '샤크 NEO+ LC351KRWH (리뷰 1만+)', priceB: 849000, annualB: 30000, batB: 90000
+        nameA: '샤크 FIT+ LC152KRIV', priceA: 499000, annualA: 30000, batA: 80000,
+        nameB: '샤크 NEO+ LC351KRWH', priceB: 736000, annualB: 30000, batB: 90000
       },
       roborock: {
         nameA: '로보락 F25 Ace Pro 거품 (31%↓)', priceA: 749000, annualA: 45000, batA: 90000,
@@ -508,6 +522,7 @@
     };
 
     let lastShareText = '';
+    let selectedPreset = 'shark';
 
     function fmt(n) {
       return Math.round(n).toLocaleString('ko-KR') + '원';
@@ -516,6 +531,7 @@
     function applyPreset(key, btn) {
       const p = PRESETS[key];
       if (!p) return;
+      selectedPreset = key;
       document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       else if (typeof event !== 'undefined' && event && event.target) event.target.classList.add('active');
@@ -581,6 +597,13 @@
       document.getElementById('barNameB').textContent = nameB;
       document.getElementById('barAmtB').textContent = fmt(totalB);
       document.getElementById('barB').style.width = Math.max(6, (totalB / maxT) * 100) + '%';
+
+      const matchesShark = selectedPreset === 'shark' &&
+        nameA === PRESETS.shark.nameA && nameB === PRESETS.shark.nameB;
+      document.getElementById('sharkChoice').hidden = !matchesShark;
+      document.getElementById('productChoiceLabel').textContent = totalA === totalB
+        ? '같은 총비용의 FIT+·NEO+ 가격·구성 확인'
+        : `총비용이 낮은 ${totalA < totalB ? nameA : nameB} 가격·구성 확인`;
 
       lastShareText = [
         `[청소기 ${years}년 총유지비 계산] ${nameA} ${fmt(totalA)} vs ${nameB} ${fmt(totalB)}`,
